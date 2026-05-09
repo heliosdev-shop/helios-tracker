@@ -26,7 +26,7 @@ Gem::Specification.new do |spec|
                        "homepage" => "https://heliosflow.ai?utm_source=rubygems.org&utm_campaign=rubygems_link" }
 
   spec.add_dependency 'ffaker', "~> 2.16"
-  spec.add_dependency 'universal-track-manager', "~> 0.8"
+  spec.add_dependency 'universal-track-manager', "~> 0.9"
 
   spec.post_install_message = <<~MSG
     ---------------------------------------------
