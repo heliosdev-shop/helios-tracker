@@ -17,17 +17,21 @@ HeliosTracker.configure do |config|
   # Map API response field names to your model's attributes or lambdas.
   # :email is required by the Helios API. All other fields are optional —
   # simply remove any lines you don't need.
+  #
+  # IMPORTANT: All numeric data points must return CUMULATIVE LIFETIME TOTALS,
+  # not counts within the query_start window. Helios stores the cumulative
+  # value and derives points from the delta between successive pulls.
   config.user_fields = {
     email:                      :email,
     created_at:                 :created_at,
     # source_ip:                :source_ip,
     # first_unconfirmed_visit_id: :first_unconfirmed_visit_id,
     # login_attempt_count:      :login_attempt_count,
-    # login_count:              :login_count,
+    # login_count:              ->(user) { user.sign_in_count },
     # accounts_owned_count:     ->(user) { user.accounts_owned_count },
     # free_accounts_count:      ->(user) { user.free_accounts_count },
     # unsubscribe_nonce:        :unsubscribe_nonce,
-    # app_open_days_count:      :app_open_days_count,
+    # app_open_days_count:      ->(user) { user.app_opens.count },
   }
 
   # -----------------------------------------------------------------------

@@ -35,6 +35,11 @@ module HeliosTracker
     # Optional user fields — map API field names to model attributes or lambdas.
     # :email is always required and included automatically.
     #
+    # IMPORTANT: All numeric data points (login_count, accounts_owned_count,
+    # app_open_days_count, etc.) must return CUMULATIVE LIFETIME TOTALS,
+    # not counts within the query_start window. Helios stores the cumulative
+    # value and derives points from the delta between successive pulls.
+    #
     # Example:
     #   config.user_fields = {
     #     email:                      :email,
@@ -42,11 +47,11 @@ module HeliosTracker
     #     source_ip:                  ->(user) { user.try(:source_ip) },
     #     first_unconfirmed_visit_id: :first_unconfirmed_visit_id,
     #     login_attempt_count:        :login_attempt_count,
-    #     login_count:                :login_count,
+    #     login_count:                ->(user) { user.sign_in_count },
     #     accounts_owned_count:       ->(user) { user.accounts_owned_count },
     #     free_accounts_count:        ->(user) { user.free_accounts_count },
     #     unsubscribe_nonce:          :unsubscribe_nonce,
-    #     app_open_days_count:        :app_open_days_count,
+    #     app_open_days_count:        ->(user) { user.app_opens.count },
     #   }
     attr_accessor :user_fields
 
